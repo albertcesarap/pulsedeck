@@ -1,0 +1,7 @@
+psutil>=5.9
+pystray>=0.19
+pillow>=10.0
+winrt-runtime>=2.0
+winrt-Windows.Foundation>=2.0
+winrt-Windows.Media.Control>=2.0
+winrt-Windows.Storage.Streams>=2.0

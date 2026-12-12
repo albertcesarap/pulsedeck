@@ -1,0 +1,21 @@
+# Python virtual environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Downloaded binaries & generated local assets
+platform-tools/
+pulsedeck.ico
+art-cache/
+
+# Personal user config (created at runtime in %APPDATA%\PulseDeck)
+config.json
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

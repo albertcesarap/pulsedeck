@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="deck-token" content="__DECK_TOKEN__">
+  <title>PulseDeck Studio</title>
+  <link rel="stylesheet" href="/static/editor.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-ico"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+      <div>
+        <div class="brand-name">PULSEDECK</div>
+        <div class="brand-sub">Studio · 127.0.0.1</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn on" data-sec="shortcuts"><span>⊞</span> Bandejas (5×3)</button>
+      <button class="nav-btn" data-sec="quick"><span>⚡</span> Ações Rápidas</button>
+      <button class="nav-btn" data-sec="games"><span>🎮</span> Jogos &amp; Launchers</button>
+      <button class="nav-btn" data-sec="settings"><span>⚙</span> Aparência &amp; Sistema</button>
+      <button class="nav-btn" data-sec="guide"><span>📖</span> Guia de Uso</button>
+    </nav>
+
+    <div class="live-box">
+      <div class="live-title">STATUS AO VIVO</div>
+      <div class="live-row"><span>Celular</span><b id="st-usb">—</b></div>
+      <div class="live-row"><span>Temp. CPU</span><b id="st-cpu">—</b></div>
+      <div class="live-row"><span id="st-gpu-lbl">GPU</span><b id="st-gpu">—</b></div>
+      <div class="live-row"><span>Ventoinhas</span><b id="st-fans">—</b></div>
+    </div>
+
+    <div class="side-foot">
+      <button class="sbtn" id="btn-open-phone">📱 Abrir no Celular</button>
+      <a class="sbtn link-btn" href="/" target="_blank">👁 Pré-visualizar Tela</a>
+      <button class="sbtn ghost" id="btn-open-tour">🎓 Tour Visual Rápido</button>
+    </div>
+  </aside>
+
+  <div id="main">
+    <header id="hdr">
+      <div>
+        <h1 id="hdr-title">Bandejas de Atalhos (Grade 5×3)</h1>
+        <div class="hdr-sub" id="hdr-sub">Clique em um botão para editar ou arraste um sobre o outro para trocar de posição.</div>
+      </div>
+      <div class="hdr-actions">
+        <span class="dirty-tag hidden" id="dirty-tag">Alterações não salvas</span>
+        <button class="btn primary" id="btn-save">Salvar e Aplicar no Celular</button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: SHORTCUTS 5x3 (MULTI-TRAY) -->
+    <section class="sec on" id="sec-shortcuts">
+      <div class="tray-bar">
+        <div class="tray-pills" id="tray-pills"></div>
+        <button class="btn sm primary" id="btn-add-tray">+ Nova Bandeja</button>
+        <div class="tray-edit-ctrl">
+          <input id="tray-name-in" type="text" placeholder="Nome da bandeja">
+          <button class="btn sm" id="btn-tray-left" title="Mover para esquerda">←</button>
+          <button class="btn sm" id="btn-tray-right" title="Mover para direita">→</button>
+          <button class="btn sm danger" id="btn-tray-del" title="Excluir bandeja">Excluir</button>
+        </div>
+      </div>
+      <div class="studio-split">
+        <div class="preview-pane">
+          <div class="phone-frame">
+            <div class="pf-top"><span id="pf-tray-title">ATALHOS</span><span>Celular Android · 5×3</span></div>
+            <div class="pf-grid" id="pf-grid"></div>
+          </div>
+          <div class="pf-hint">Dica: clique em qualquer quadrado para editar ou arraste um botão para cima de outro para trocar de lugar. Bolinha no canto = tem ação extra ao segurar.</div>
+        </div>
+
+        <div class="inspector" id="inspector">
+          <div class="ins-head">
+            <h2 id="ins-slot">Botão #1</h2>
+            <div class="ins-head-btns">
+              <button class="btn sm" id="btn-test-slot">▶ Testar agora</button>
+              <button class="btn sm danger" id="btn-clear-slot">Limpar</button>
+            </div>
+          </div>
+
+          <div class="preset-wrap">
+            <label>Modelos prontos (1 clique para começar rápido)</label>
+            <div class="preset-bar">
+              <button class="pre-btn" data-pre="app">📂 App do PC</button>
+              <button class="pre-btn" data-pre="url">🌐 Abrir Site</button>
+              <button class="pre-btn" data-pre="hotkey">⌨ Teclado</button>
+              <button class="pre-btn" data-pre="media">🎵 Mídia</button>
+              <button class="pre-btn" data-pre="system">🔒 Windows</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field grow">
+              <label>Nome do botão</label>
+              <input id="f-label" type="text" placeholder="Ex: Discord, YouTube, Captura de Tela">
+            </div>
+            <div class="field" style="width:68px">
+              <label>Cor</label>
+              <input id="f-color" type="color">
+            </div>
+          </div>
+
+          <div class="swatches" id="btn-swatches"></div>
+
+          <div class="field">
+            <label>Ícone do botão</label>
+            <div class="icon-tools">
+              <div class="ico-preview" id="ico-preview"></div>
+              <div class="ico-actions">
+                <button class="btn sm" id="btn-pick-app">📂 Escolher Programa (.exe/.lnk)</button>
+                <button class="btn sm" id="btn-upload-ico">🖼 Enviar Imagem</button>
+                <input type="file" id="in-file-ico" accept="image/*" class="hidden">
+              </div>
+            </div>
+            <div class="glyph-bar" id="glyph-bar"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-row">
+            <div class="field" style="width:155px">
+              <label>Ação ao tocar</label>
+              <select id="f-type">
+                <option value="app">Programa / Atalho</option>
+                <option value="url">Abrir Site / URL</option>
+                <option value="hotkey">Atalho de Teclado</option>
+                <option value="media">Controle de Mídia</option>
+                <option value="system">Ação do Windows</option>
+                <option value="command">Comando CMD</option>
+                <option value="none">Nenhuma</option>
+              </select>
+            </div>
+            <div class="field grow" id="f-val-wrap">
+              <label id="f-val-lbl">Destino</label>
+              <input id="f-val" type="text" placeholder="">
+              <select id="f-val-sel" class="hidden"></select>
+            </div>
+          </div>
+          <div class="field-tip" id="f-val-tip"></div>
+
+          <div class="field-row">
+            <div class="field" style="width:155px">
+              <label>Ao segurar (opcional)</label>
+              <select id="f-type2">
+                <option value="none">Desativado</option>
+                <option value="app">Programa / Atalho</option>
+                <option value="url">Abrir Site / URL</option>
+                <option value="hotkey">Atalho de Teclado</option>
+                <option value="media">Controle de Mídia</option>
+                <option value="system">Ação do Windows</option>
+                <option value="command">Comando CMD</option>
+              </select>
+            </div>
+            <div class="field grow" id="f-val2-wrap">
+              <label id="f-val2-lbl">Destino (toque longo)</label>
+              <input id="f-val2" type="text" placeholder="Ex: DisplaySwitch.exe /extend">
+              <select id="f-val2-sel" class="hidden"></select>
+            </div>
+          </div>
+
+          <label class="chk-row">
+            <input type="checkbox" id="f-confirm">
+            <span>Pedir confirmação no celular antes de executar (ideal para Bloquear PC)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QUICK ACTIONS -->
+    <section class="sec" id="sec-quick">
+      <div class="info-banner">
+        Estes 4 botões ficam sempre visíveis na parte de baixo da tela <b>Home</b> do celular para ações rápidas com 1 toque (como trocar de monitor, silenciar ou travar o PC).
+      </div>
+      <div class="quick-grid" id="quick-grid"></div>
+    </section>
+
+    <!-- SECTION 3: GAMES & LAUNCHERS -->
+    <section class="sec" id="sec-games">
+      <div class="games-bar">
+        <div>
+          <div class="sec-h">Detectados automaticamente no PC</div>
+          <div class="sec-p">Steam, Epic Games, Riot Games, Xbox/Game Pass e 11 launchers são encontrados automaticamente.</div>
+        </div>
+        <button class="btn" id="btn-rescan-studio">↻ Escanear Agora</button>
+      </div>
+      <div class="sub-h">Launchers encontrados</div>
+      <div class="chip-list" id="st-launchers"></div>
+      <div class="sub-h" style="margin-top:16px">Jogos encontrados (escolha quais aparecem no celular)</div>
+      <div class="studio-games" id="st-games"></div>
+    </section>
+
+    <!-- SECTION 4: APPEARANCE & SYSTEM -->
+    <section class="sec" id="sec-settings">
+      <div class="set-grid">
+        <div class="set-card">
+          <h3>Identidade e Tema</h3>
+          <div class="field">
+            <label>Nome exibido na barra superior</label>
+            <input id="s-name" type="text" placeholder="PULSEDECK">
+          </div>
+          <div class="field">
+            <label>Cor de destaque (Accent)</label>
+            <div class="field-row">
+              <input id="s-accent" type="color" style="width:52px">
+              <div class="swatches" id="theme-swatches" style="margin:0"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <h3>Clima (Open-Meteo)</h3>
+          <div class="field">
+            <label>Cidade atual</label>
+            <input id="s-wx-name" type="text" readonly>
+          </div>
+          <div class="field">
+            <label>Trocar cidade</label>
+            <div class="field-row">
+              <input id="s-wx-q" type="text" placeholder="Digite o nome da sua cidade…">
+              <button class="btn sm" id="btn-wx-search">Buscar</button>
+            </div>
+            <div id="wx-results" class="wx-results"></div>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <h3>Conexão com o Celular (USB)</h3>
+          <div class="field">
+            <label>Navegador preferido no celular</label>
+            <select id="s-browser">
+              <option value="chrome">Google Chrome (Recomendado)</option>
+              <option value="auto">Navegador padrão do celular</option>
+            </select>
+          </div>
+          <label class="chk-row" style="margin-top:10px">
+            <input type="checkbox" id="s-autoopen">
+            <span>Abrir automaticamente no celular ao conectar o cabo USB</span>
+          </label>
+        </div>
+
+        <div class="set-card">
+          <h3>Sensores, Segurança e Restauração</h3>
+          <div class="sec-p" style="line-height:1.58">
+            • Servidor 100% local em <b>127.0.0.1</b> (invisível na rede Wi-Fi).<br>
+            • Token criptográfico de 256 bits renovado a cada inicialização.<br>
+            • GPU detectada automaticamente (NVIDIA via <code>nvidia-smi</code> ou AMD/Intel via LHM).<br>
+            • Temp. CPU e Ventoinhas (opcional) via <b>LibreHardwareMonitor (porta 8085)</b>.
+          </div>
+          <div style="margin-top:6px">
+            <button class="btn sm danger" id="btn-reset-default">↺ Restaurar botões padrão</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BEGINNER VISUAL GUIDE -->
+    <section class="sec" id="sec-guide">
+      <div class="guide-head">
+        <div>
+          <div class="sec-h">Diagnóstico Rápido do seu Setup</div>
+          <div class="sec-p">Acompanhe ao vivo o que já está pronto e o que falta para usar no celular.</div>
+        </div>
+        <div class="guide-head-btns">
+          <button class="btn sm" id="btn-guide-tour">🎓 Reabrir Tour Visual</button>
+          <button class="btn sm primary" id="btn-guide-phone">📱 Abrir no Celular</button>
+        </div>
+      </div>
+
+      <div class="guide-check-grid">
+        <div class="gchk ok" id="chk-srv">
+          <div class="gchk-ico">✓</div>
+          <div>
+            <div class="gchk-t">Servidor Local</div>
+            <div class="gchk-s" id="chk-srv-s">Ativo em 127.0.0.1 (seguro)</div>
+          </div>
+        </div>
+        <div class="gchk warn" id="chk-usb">
+          <div class="gchk-ico">!</div>
+          <div>
+            <div class="gchk-t">Celular Android (USB)</div>
+            <div class="gchk-s" id="chk-usb-s">Aguardando cabo USB com Depuração USB</div>
+          </div>
+        </div>
+        <div class="gchk warn" id="chk-gpu">
+          <div class="gchk-ico">!</div>
+          <div>
+            <div class="gchk-t">Placa de Vídeo (GPU)</div>
+            <div class="gchk-s" id="chk-gpu-s">Verificando sensores da GPU…</div>
+          </div>
+        </div>
+        <div class="gchk info" id="chk-lhm">
+          <div class="gchk-ico">i</div>
+          <div>
+            <div class="gchk-t">CPU Temp &amp; Fans (Opcional)</div>
+            <div class="gchk-s" id="chk-lhm-s">Instale o LibreHardwareMonitor p/ ativar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-h" style="margin-top:20px">Como configurar em 4 passos simples</div>
+      <div class="guide-steps">
+        <div class="gstep">
+          <div class="gstep-num">1</div>
+          <div class="gstep-body">
+            <h3>Ative a Depuração USB no Android (só faz 1 vez)</h3>
+            <p>No celular, abra <b>Configurações → Sobre o telefone</b> e toque <b>7 vezes</b> em <i>Número da versão</i> (ou <i>Versão MIUI/HyperOS</i>). Depois volte, abra <b>Opções do desenvolvedor</b> e ative <b>Depuração USB</b>.</p>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <div class="gstep-num">2</div>
+          <div class="gstep-body">
+            <h3>Conecte o cabo USB e toque em "Permitir"</h3>
+            <p>Plugue o celular no PC com um cabo USB de dados. Quando aparecer o aviso <i>"Permitir depuração USB?"</i> na tela do celular, marque <b>Sempre permitir deste computador</b> e toque em <b>Permitir</b>. O PulseDeck abrirá sozinho no Chrome!</p>
+            <div class="gstep-act"><button class="btn sm" data-goto="open-phone">📱 Enviar tela para o celular agora</button></div>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <div class="gstep-num">3</div>
+          <div class="gstep-body">
+            <h3>Personalize seus botões e crie bandejas</h3>
+            <p>Na aba <b>Bandejas (5×3)</b>, clique em qualquer botão para mudar nome, cor, ícone ou escolher um <code>.exe</code> do seu computador. Arraste um botão sobre o outro para reorganizar e clique em <b>+ Nova Bandeja</b> para criar páginas extras (ex: Trabalho, Stream, Edição).</p>
+            <div class="gstep-act"><button class="btn sm" data-goto="shortcuts">⊞ Abrir editor de Bandejas</button></div>
+          </div>
+        </div>
+
+        <div class="gstep">
+          <div class="gstep-num">4</div>
+          <div class="gstep-body">
+            <h3>Opcional: Temperatura da CPU e RPM das Ventoinhas</h3>
+            <p>Para ver a <b>Temperatura da CPU</b> e a velocidade das <b>Ventoinhas (RPM)</b> na aba <i>Em Jogo</i>, instale o app gratuito e open-source <b>LibreHardwareMonitor</b>, abra como Administrador e marque <b>Options → Remote Web Server → Run</b> (porta padrão 8085).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-h" style="margin-top:20px">Dicas rápidas para aproveitar ao máximo</div>
+      <div class="tips-grid">
+        <div class="tip-card"><b>🎵 Barra da Música Interativa</b><p>Na tela Home do celular, arraste a bolinha da barra de progresso para avançar ou voltar vídeos do YouTube, YT Music ou Spotify.</p></div>
+        <div class="tip-card"><b>👆 Toque Longo (2 funções no mesmo botão)</b><p>Configure uma segunda ação em <i>"Ao segurar"</i> — uma bolinha discreta aparece no canto do botão para lembrar.</p></div>
+        <div class="tip-card"><b>🔥 Painel "Em Jogo"</b><p>Deixe o celular apoiado na mesa na aba <i>Em Jogo</i> para acompanhar temperaturas, picos máximos, VRAM, RAM, Ping e cronômetro de sessão.</p></div>
+        <div class="tip-card"><b>🔒 Privacidade Total</b><p>O PulseDeck não envia dados para a internet nem expõe portas no Wi-Fi. A comunicação acontece exclusivamente pelo cabo USB em <code>127.0.0.1</code>.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIRST-RUN VISUAL ONBOARDING MODAL -->
+  <div id="onb-modal" class="onb-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+    <div class="onb-card">
+      <div class="onb-top">
+        <span class="onb-badge" id="onb-step-lbl">PASSO 1 DE 4</span>
+        <button class="onb-close" id="onb-skip" title="Fechar tour">✕</button>
+      </div>
+
+      <div class="onb-visual" id="onb-visual"></div>
+      <h2 id="onb-title">Bem-vindo ao PulseDeck!</h2>
+      <p id="onb-desc"></p>
+      <div class="onb-note" id="onb-note"></div>
+
+      <div class="onb-foot">
+        <div class="onb-dots" id="onb-dots"></div>
+        <div class="onb-btns">
+          <button class="btn sm" id="onb-prev">← Anterior</button>
+          <button class="btn sm primary" id="onb-next">Próximo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/editor.js"></script>
+</body>
+</html>

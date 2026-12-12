@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090B10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="deck-token" content="__DECK_TOKEN__">
+  <title>PulseDeck</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div id="night-overlay"></div>
+
+  <!-- Top Status Bar -->
+  <header id="topbar">
+    <div class="tb-left">
+      <span class="dot ok" id="conn-dot"></span>
+      <span class="host" id="host-name">PULSEDECK</span>
+      <span class="pill" id="usb-pill">USB</span>
+      <span class="pill fan-pill hidden" id="fan-pill">🌀 <b id="tb-fans">—</b></span>
+    </div>
+    <div class="tb-center">
+      <nav id="tabs"></nav>
+    </div>
+    <div class="tb-right">
+      <span class="pill" id="batt-pill">—%</span>
+      <button class="icon-btn" id="btn-night" title="Modo noturno">☾</button>
+      <button class="icon-btn" id="btn-fs" title="Tela cheia">⛶</button>
+    </div>
+  </header>
+
+  <!-- Swipeable Pages Container -->
+  <main id="viewport">
+    <div id="track">
+      <!-- PAGE 0: HOME BENTO -->
+      <section class="page page-home" data-idx="0">
+        <div class="bento-home">
+          <!-- Left: Clock + Weather -->
+          <div class="card card-clock-wx">
+            <div class="clock-block">
+              <div class="clock-row">
+                <span id="clk-hm">00:00</span><sup id="clk-s">00</sup>
+              </div>
+              <div class="clock-date" id="clk-date">—</div>
+            </div>
+            <div class="wx-block">
+              <div class="wx-main">
+                <span class="wx-ico" id="wx-ico">☁</span>
+                <span class="wx-temp" id="wx-temp">--°</span>
+                <div class="wx-meta">
+                  <div class="wx-desc" id="wx-desc">Carregando…</div>
+                  <div class="wx-sub" id="wx-sub">São Paulo</div>
+                </div>
+              </div>
+              <div class="wx-hourly" id="wx-hourly"></div>
+            </div>
+          </div>
+
+          <!-- Right Top: Now Playing -->
+          <div class="card card-media">
+            <div class="media-bg" id="media-bg"></div>
+            <div class="media-inner">
+              <div class="media-art" id="media-art">♫</div>
+              <div class="media-info">
+                <div class="media-app" id="media-app">MÍDIA DO PC</div>
+                <div class="media-title" id="media-title">Nada tocando</div>
+                <div class="media-artist" id="media-artist">Use YouTube, YT Music ou Spotify</div>
+                <div class="media-seek-wrap">
+                  <span class="m-time" id="m-pos">0:00</span>
+                  <div class="media-bar" id="media-bar" role="slider" aria-label="Progresso da música">
+                    <div class="media-track">
+                      <div class="media-fill" id="media-fill"></div>
+                      <div class="media-thumb" id="media-thumb"></div>
+                    </div>
+                  </div>
+                  <span class="m-time" id="m-dur">0:00</span>
+                </div>
+              </div>
+              <div class="media-ctrls">
+                <button class="mbtn" data-media="prev" aria-label="Anterior">⏮</button>
+                <button class="mbtn play" id="m-play" data-media="playpause" aria-label="Play/Pause">▶</button>
+                <button class="mbtn" data-media="next" aria-label="Próxima">⏭</button>
+                <span class="msep"></span>
+                <button class="mbtn sm" data-media="voldown" aria-label="Vol -">−</button>
+                <button class="mbtn sm" data-media="mute" aria-label="Mudo">🔇</button>
+                <button class="mbtn sm" data-media="volup" aria-label="Vol +">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Middle: 4 Telemetry Bento Cards -->
+          <div class="telemetry-row">
+            <div class="card tcard">
+              <div class="t-lbl">CPU</div>
+              <div class="t-val"><span id="h-cpu">0%</span></div>
+              <div class="t-sub" id="h-cpu-sub">—°C</div>
+              <div class="t-bar"><div class="t-fill cpu" id="h-cpu-bar"></div></div>
+            </div>
+            <div class="card tcard">
+              <div class="t-lbl" id="h-gpu-lbl">GPU</div>
+              <div class="t-val"><span id="h-gpu">0%</span></div>
+              <div class="t-sub" id="h-gpu-sub">—°C · —W</div>
+              <div class="t-bar"><div class="t-fill gpu" id="h-gpu-bar"></div></div>
+            </div>
+            <div class="card tcard">
+              <div class="t-lbl">RAM</div>
+              <div class="t-val"><span id="h-ram">0%</span></div>
+              <div class="t-sub" id="h-ram-sub">0 / 0 GB</div>
+              <div class="t-bar"><div class="t-fill ram" id="h-ram-bar"></div></div>
+            </div>
+            <div class="card tcard">
+              <div class="t-lbl" id="h-fnet-lbl">REDE</div>
+              <div class="t-val small" id="h-fnet-val">—</div>
+              <div class="t-sub" id="h-fnet-sub">↓ 0 KB/s · ↑ 0 KB/s</div>
+              <div class="t-bar"><div class="t-fill fan" id="h-fnet-bar"></div></div>
+            </div>
+          </div>
+
+          <!-- Right Bottom: Quick Actions -->
+          <div class="quick-row" id="quick-row"></div>
+        </div>
+      </section>
+
+      <!-- Custom shortcut tray pages are injected dynamically here between Home and Jogos -->
+
+      <!-- GAMES & LAUNCHERS (Auto-detected) -->
+      <section class="page page-games" id="page-games">
+        <div class="games-wrap">
+          <div class="games-top">
+            <div class="launchers-bar" id="launchers-bar"></div>
+            <button class="pill-btn" id="btn-rescan-games">↻ Escanear</button>
+          </div>
+          <div class="games-grid" id="games-grid"></div>
+        </div>
+      </section>
+
+      <!-- GAMING TELEMETRY HUD (Dedicated In-Game Monitor) -->
+      <section class="page page-gaming" id="page-gaming">
+        <div class="ghud">
+          <div class="ghud-top">
+            <!-- Hero 1: CPU -->
+            <div class="card ghero">
+              <div class="gh-head">
+                <span class="gh-tag">CPU</span>
+                <span class="gh-peak" id="gm-cpu-max">MÁX —°C</span>
+              </div>
+              <div class="gh-main">
+                <span class="gh-temp" id="gm-cpu-temp">—°C</span>
+                <div class="gh-right">
+                  <div class="gh-pct" id="gm-cpu-load">0%</div>
+                  <div class="gh-sub" id="gm-cpu-clk">— GHz</div>
+                </div>
+              </div>
+              <svg class="spark" id="gm-spark-cpu" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points=""/></svg>
+            </div>
+
+            <!-- Hero 2: GPU -->
+            <div class="card ghero">
+              <div class="gh-head">
+                <span class="gh-tag" id="gm-gpu-lbl">GPU</span>
+                <span class="gh-peak" id="gm-gpu-max">MÁX —°C</span>
+              </div>
+              <div class="gh-main">
+                <span class="gh-temp" id="gm-gpu-temp">—°C</span>
+                <div class="gh-right">
+                  <div class="gh-pct gpu-c" id="gm-gpu-load">0%</div>
+                  <div class="gh-sub" id="gm-gpu-pw">— W · — MHz</div>
+                </div>
+              </div>
+              <svg class="spark gpu-s" id="gm-spark-gpu" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points=""/></svg>
+            </div>
+
+            <!-- Hero 3: Fans -->
+            <div class="card ghero ghero-fans">
+              <div class="gh-head">
+                <span class="gh-tag">VENTOINHAS</span>
+                <span class="gh-mode" id="gm-fan-mode">—</span>
+              </div>
+              <div class="gfan-block">
+                <div class="gfan-row">
+                  <span class="gfan-lbl">CPU FAN</span>
+                  <b class="gfan-rpm" id="gm-cfan">— RPM</b>
+                </div>
+                <div class="t-bar"><div class="t-fill fan" id="gm-cfan-bar"></div></div>
+              </div>
+              <div class="gfan-block">
+                <div class="gfan-row">
+                  <span class="gfan-lbl">GPU FAN</span>
+                  <b class="gfan-rpm" id="gm-gfan">— RPM</b>
+                </div>
+                <div class="t-bar"><div class="t-fill fan" id="gm-gfan-bar"></div></div>
+              </div>
+              <div class="gh-sub" id="gm-fan-peak">Pico: — / — RPM</div>
+            </div>
+          </div>
+
+          <div class="ghud-bot">
+            <!-- VRAM -->
+            <div class="card gmini">
+              <div class="gh-head"><span class="gh-tag">VRAM GPU</span><b class="gmini-pct" id="gm-vram-pct">—%</b></div>
+              <div class="gmini-val" id="gm-vram">— / — GB</div>
+              <div class="t-bar"><div class="t-fill gpu" id="gm-vram-bar"></div></div>
+            </div>
+
+            <!-- RAM -->
+            <div class="card gmini">
+              <div class="gh-head"><span class="gh-tag">MEMÓRIA RAM</span><b class="gmini-pct" id="gm-ram-pct">—%</b></div>
+              <div class="gmini-val" id="gm-ram">— / — GB</div>
+              <div class="t-bar"><div class="t-fill ram" id="gm-ram-bar"></div></div>
+            </div>
+
+            <!-- PING & NET -->
+            <div class="card gmini">
+              <div class="gh-head"><span class="gh-tag">PING &amp; REDE</span><b class="gmini-pct" id="gm-ping-st">ONLINE</b></div>
+              <div class="gmini-val" id="gm-ping">— ms</div>
+              <div class="gh-sub" id="gm-net">↓ 0 KB/s · ↑ 0 KB/s</div>
+            </div>
+
+            <!-- MATCH CONTROLS -->
+            <div class="card gmini gctrl">
+              <div class="gh-head"><span class="gh-tag">SESSÃO</span><b class="gmini-pct" id="gm-timer">00:00</b></div>
+              <div class="gctrl-btns">
+                <button class="gmbtn" id="btn-gm-timer">▶ Tempo</button>
+                <button class="gmbtn" id="btn-gm-peaks">↺ Picos</button>
+                <button class="gmbtn accent" id="btn-gm-taskmgr">⚙ Tarefas</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS MANAGER / APP KILLER -->
+      <section class="page page-procs" id="page-procs">
+        <div class="procs-wrap">
+          <div class="procs-head">
+            <div>
+              <div class="p-title">Gerenciador de Processos</div>
+              <div class="p-sub" id="p-summary">Toque em Fechar para encerrar apps pesados direto do celular</div>
+            </div>
+            <div class="procs-actions">
+              <button class="pill-btn" id="btn-refresh-procs">↻ Atualizar</button>
+              <button class="pill-btn accent" id="btn-taskmgr">Ger. Tarefas PC</button>
+            </div>
+          </div>
+          <div class="procs-list" id="procs-list"></div>
+        </div>
+      </section>
+
+      <!-- FULL HARDWARE + FOCUS TIMER -->
+      <section class="page page-hw" id="page-hw">
+        <div class="hw-layout">
+          <div class="hw-left">
+            <div class="hw-cards">
+              <div class="card hwc">
+                <div class="hwc-top"><span>CPU</span><b id="d-cpu-temp">—°C</b></div>
+                <div class="hwc-big" id="d-cpu-load">0%</div>
+                <div class="hwc-sub" id="d-cpu-clk">— MHz</div>
+                <svg class="spark" id="spark-cpu" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points=""/></svg>
+              </div>
+              <div class="card hwc">
+                <div class="hwc-top"><span id="d-gpu-lbl">GPU</span><b id="d-gpu-temp">—°C</b></div>
+                <div class="hwc-big gpu-c" id="d-gpu-load">0%</div>
+                <div class="hwc-sub" id="d-gpu-meta">— W · — MHz</div>
+                <svg class="spark gpu-s" id="spark-gpu" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points=""/></svg>
+              </div>
+              <div class="card hwc">
+                <div class="hwc-top"><span>VENTOINHA CPU</span><b id="d-cfan-st">LHM</b></div>
+                <div class="hwc-big fan-c" id="d-cfan">— RPM</div>
+                <div class="t-bar"><div class="t-fill fan" id="d-cfan-bar"></div></div>
+              </div>
+              <div class="card hwc">
+                <div class="hwc-top"><span>VENTOINHA GPU</span><b id="d-gfan-st">RPM / %</b></div>
+                <div class="hwc-big fan-c" id="d-gfan">— RPM</div>
+                <div class="t-bar"><div class="t-fill fan" id="d-gfan-bar"></div></div>
+              </div>
+              <div class="card hwc sm">
+                <div class="hwc-top"><span>VRAM</span><b id="d-vram-pct">—%</b></div>
+                <div class="hwc-mid" id="d-vram">— / — GB</div>
+              </div>
+              <div class="card hwc sm">
+                <div class="hwc-top"><span>RAM</span><b id="d-ram-pct">—%</b></div>
+                <div class="hwc-mid" id="d-ram">— / — GB</div>
+              </div>
+              <div class="card hwc sm">
+                <div class="hwc-top"><span>DISCO C:</span><b id="d-disk-pct">—%</b></div>
+                <div class="hwc-mid" id="d-disk">— / — GB</div>
+              </div>
+              <div class="card hwc sm">
+                <div class="hwc-top"><span>REDE</span><b id="d-up">↑ 0</b></div>
+                <div class="hwc-mid" id="d-down">↓ 0 KB/s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hw-right focus-card">
+            <div class="f-title">TIMER DE FOCO</div>
+            <div class="f-ring-wrap">
+              <svg class="f-ring" viewBox="0 0 120 120">
+                <circle class="f-bg" cx="60" cy="60" r="50"/>
+                <circle class="f-fg" id="f-arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+              </svg>
+              <div class="f-time" id="f-time">25:00</div>
+            </div>
+            <div class="f-presets">
+              <button class="fpre on" data-min="25">25m</button>
+              <button class="fpre" data-min="50">50m</button>
+              <button class="fpre" data-min="5">5m</button>
+              <button class="fpre" data-min="15">15m</button>
+            </div>
+            <div class="f-btns">
+              <button class="fbtn primary" id="f-toggle">Iniciar</button>
+              <button class="fbtn" id="f-reset">Zerar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Splash screen for fullscreen / landscape lock -->
+  <div id="splash">
+    <div class="sp-logo">
+      <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span>
+    </div>
+    <h1>PULSEDECK</h1>
+    <p id="splash-msg">Toque na tela para iniciar em tela cheia</p>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="modal" class="hidden">
+    <div class="sheet">
+      <h2 id="m-title">Confirmar ação?</h2>
+      <p id="m-desc"></p>
+      <div class="sheet-row">
+        <button id="m-cancel">Cancelar</button>
+        <button id="m-ok" class="danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+{
+  "name": "PULSEDECK",
+  "port": 8766,
+  "lhmUrl": "http://127.0.0.1:8085/data.json",
+  "weather": {
+    "name": "São Paulo, Brasil",
+    "lat": -23.55052,
+    "lon": -46.63331
+  },
+  "phoneBrowser": "chrome",
+  "autoOpenOnPhone": true,
+  "accent": "#FF7A1A",
+  "trays": [
+    {
+      "id": "tray_main",
+      "name": "Atalhos",
+      "buttons": [
+        {
+          "id": "b_terminal",
+          "label": "Terminal",
+          "color": "#32ADE6",
+          "icon": { "type": "glyph", "value": "terminal" },
+          "action": { "type": "command", "command": "start wt.exe" },
+          "action2": { "type": "command", "command": "start cmd.exe" },
+          "confirm": false
+        },
+        {
+          "id": "b_browser",
+          "label": "Navegador",
+          "color": "#0A84FF",
+          "icon": { "type": "glyph", "value": "globe" },
+          "action": { "type": "url", "url": "https://www.google.com/" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_youtube",
+          "label": "YouTube",
+          "color": "#FF375F",
+          "icon": { "type": "glyph", "value": "play" },
+          "action": { "type": "url", "url": "https://www.youtube.com/" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_ytmusic",
+          "label": "YT Music",
+          "color": "#FF375F",
+          "icon": { "type": "glyph", "value": "playpause" },
+          "action": { "type": "url", "url": "https://music.youtube.com/" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_spotify",
+          "label": "Spotify",
+          "color": "#30D158",
+          "icon": { "type": "glyph", "value": "volup" },
+          "action": { "type": "url", "url": "https://open.spotify.com/" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_snip",
+          "label": "Captura",
+          "color": "#FF9F0A",
+          "icon": { "type": "glyph", "value": "camera" },
+          "action": { "type": "hotkey", "keys": "win+shift+s" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_clip",
+          "label": "Hist. Colar",
+          "color": "#5E5CE6",
+          "icon": { "type": "glyph", "value": "clipboard" },
+          "action": { "type": "hotkey", "keys": "win+v" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_mixer",
+          "label": "Mixer Som",
+          "color": "#64D2FF",
+          "icon": { "type": "glyph", "value": "sliders" },
+          "action": { "type": "command", "command": "start ms-settings:apps-volume" },
+          "action2": { "type": "system", "cmd": "volmixer" },
+          "confirm": false
+        },
+        {
+          "id": "b_files",
+          "label": "Arquivos",
+          "color": "#FFD60A",
+          "icon": { "type": "glyph", "value": "folder" },
+          "action": { "type": "system", "cmd": "explorer" },
+          "action2": { "type": "system", "cmd": "settings" },
+          "confirm": false
+        },
+        {
+          "id": "b_calc",
+          "label": "Calculadora",
+          "color": "#8E8E93",
+          "icon": { "type": "glyph", "value": "calc" },
+          "action": { "type": "system", "cmd": "calc" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_copy",
+          "label": "Copiar",
+          "color": "#0A84FF",
+          "icon": { "type": "glyph", "value": "copy" },
+          "action": { "type": "hotkey", "keys": "ctrl+c" },
+          "action2": { "type": "hotkey", "keys": "ctrl+x" },
+          "confirm": false
+        },
+        {
+          "id": "b_paste",
+          "label": "Colar",
+          "color": "#30D158",
+          "icon": { "type": "glyph", "value": "clipboard" },
+          "action": { "type": "hotkey", "keys": "ctrl+v" },
+          "action2": { "type": "hotkey", "keys": "ctrl+shift+v" },
+          "confirm": false
+        },
+        {
+          "id": "b_desktop",
+          "label": "Desktop",
+          "color": "#9B6DFF",
+          "icon": { "type": "glyph", "value": "desktop" },
+          "action": { "type": "hotkey", "keys": "win+d" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_taskmgr",
+          "label": "Ger. Tarefas",
+          "color": "#FF7A1A",
+          "icon": { "type": "glyph", "value": "bolt" },
+          "action": { "type": "system", "cmd": "taskmgr" },
+          "action2": { "type": "none" },
+          "confirm": false
+        },
+        {
+          "id": "b_settings",
+          "label": "Ajustes",
+          "color": "#8E8E93",
+          "icon": { "type": "glyph", "value": "star" },
+          "action": { "type": "system", "cmd": "settings" },
+          "action2": { "type": "none" },
+          "confirm": false
+        }
+      ]
+    }
+  ],
+  "quickActions": [
+    {
+      "id": "qa_int",
+      "label": "Tela 1",
+      "icon": "monitor",
+      "color": "#0A84FF",
+      "action": { "type": "command", "command": "DisplaySwitch.exe /internal" }
+    },
+    {
+      "id": "qa_ext",
+      "label": "Estender",
+      "icon": "monitors",
+      "color": "#32D74B",
+      "action": { "type": "command", "command": "DisplaySwitch.exe /extend" }
+    },
+    {
+      "id": "qa_mute",
+      "label": "Mudo",
+      "icon": "mute",
+      "color": "#FF453A",
+      "action": { "type": "media", "key": "mute" }
+    },
+    {
+      "id": "qa_lock",
+      "label": "Bloquear",
+      "icon": "lock",
+      "color": "#8E8E93",
+      "action": { "type": "system", "cmd": "lock" },
+      "confirm": true
+    }
+  ]
+}
